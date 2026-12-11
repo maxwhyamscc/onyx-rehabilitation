@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Вибір шрифту — ONYX</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body { height: 100dvh; display: grid; grid-template-rows: auto minmax(0,1fr); background: #24221f; font: 500 16px/1.2 system-ui, sans-serif; }
+    nav { display: flex; justify-content: center; align-items: center; gap: 8px; padding: max(4px,env(safe-area-inset-top)) 12px 4px; background: #f4f3eb; color: #24221f; }
+    label { margin-right: 4px; font-size: 14px; }
+    button, select { min-height: 44px; color: inherit; font: inherit; background: transparent; border: 0; cursor: pointer; }
+    button { width: 44px; flex: none; border-radius: 50%; font-size: 21px; }
+    button:hover { background: #e5e1d6; }
+    select { min-width: 0; max-width: 100%; font-weight: 650; }
+    :focus-visible { outline: 2px solid #916a2a; outline-offset: 1px; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    @media(max-width:380px) { nav { gap: 2px; padding-inline: 6px; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Порівняння шрифтів">
+    <label for="font">Шрифт</label>
+    <button type="button" id="prev" aria-label="Попередній шрифт">←</button>
+    <select id="font">
+      <option value="rubik">1 / 5 · Rubik</option>
+      <option value="robotocondensed">2 / 5 · Roboto Condensed</option>
+      <option value="nunito">3 / 5 · Nunito</option>
+      <option value="sourcesans3">4 / 5 · Source Sans 3</option>
+      <option value="spectral">5 / 5 · Spectral</option>
+    </select>
+    <button type="button" id="next" aria-label="Наступний шрифт">→</button>
+  </nav>
+  <iframe title="Попередній перегляд сайту ONYX"></iframe>
+  <script>
+    const page = document.querySelector('iframe');
+    const picker = document.getElementById('font');
+    const stylesheet = new URL('font-preview/typography.css', location.href).href;
+
+    function showFont() {
+      const requested = location.hash.slice(1);
+      picker.value = [...picker.options].some(option => option.value === requested) ? requested : 'rubik';
+      const doc = page.contentDocument;
+      if (!doc || !doc.head) return;
+      doc.documentElement.dataset.previewFont = picker.value;
+      if (!doc.getElementById('preview-type')) {
+        const link = doc.createElement('link');
+        link.id = 'preview-type';
+        link.rel = 'stylesheet';
+        link.href = stylesheet;
+        doc.head.append(link);
+      }
+    }
+
+    function move(offset) {
+      const index = (picker.selectedIndex + offset + picker.length) % picker.length;
+      location.hash = picker.options[index].value;
+    }
+
+    picker.addEventListener('change', () => { location.hash = picker.value; });
+    document.getElementById('prev').addEventListener('click', () => move(-1));
+    document.getElementById('next').addEventListener('click', () => move(1));
+    window.addEventListener('hashchange', showFont);
+    page.addEventListener('load', showFont);
+    showFont();
+    page.src = 'index.html';
+  </script>
+</body>
+</html>

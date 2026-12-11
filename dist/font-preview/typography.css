@@ -1,0 +1,19 @@
+@font-face { font-family: Rubik; src: url(rubik.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Roboto Condensed"; src: url(robotocondensed.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Nunito; src: url(nunito.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url(sourcesans3.ttf) format("truetype"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Spectral; src: url(spectral.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+
+[data-preview-font="rubik"] { --body-font: Rubik; --title-font: Rubik; --title-weight: 650; }
+[data-preview-font="robotocondensed"] { --body-font: "Source Sans 3"; --title-font: "Roboto Condensed"; --title-weight: 710; }
+[data-preview-font="nunito"] { --body-font: Nunito; --title-font: Nunito; --title-weight: 760; }
+[data-preview-font="sourcesans3"] { --body-font: "Source Sans 3"; --title-font: "Source Sans 3"; --title-weight: 660; }
+[data-preview-font="spectral"] { --body-font: "Source Sans 3"; --title-font: Spectral; --title-weight: 600; }
+
+html[data-preview-font] body { font-family: var(--body-font), sans-serif; }
+html[data-preview-font] body :where(*) { font-family: inherit !important; }
+html[data-preview-font] body :is(h1, h2, h3, h4) {
+  font-family: var(--title-font), var(--body-font), sans-serif !important;
+  font-weight: var(--title-weight);
+  letter-spacing: -.035em;
+}
