@@ -1,14 +1,14 @@
-@font-face { font-family: "Tektur"; src: url(tektur.ttf) format("truetype"); font-weight: 400 900; font-display: swap; }
-@font-face { font-family: "Unbounded"; src: url(unbounded.ttf) format("truetype"); font-weight: 200 900; font-display: swap; }
-@font-face { font-family: "Jura"; src: url(jura.ttf) format("truetype"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: "IBM Plex Mono"; src: url(ibmplexmono.ttf) format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Montserrat Alternates"; src: url(montserratalternates.ttf) format("truetype"); font-weight: 600; font-display: swap; }
 @font-face { font-family: "Exo 2"; src: url(exo2.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Manrope"; src: url(manrope.ttf) format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Comfortaa"; src: url(comfortaa.ttf) format("truetype"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Raleway"; src: url(raleway.ttf) format("truetype"); font-weight: 100 900; font-display: swap; }
 
-[data-preview-font="tektur"] { --body-font: "Exo 2"; --title-font: "Tektur"; --title-weight: 680; }
-[data-preview-font="unbounded"] { --body-font: "Exo 2"; --title-font: "Unbounded"; --title-weight: 630; }
-[data-preview-font="jura"] { --body-font: "Jura"; --title-font: "Jura"; --title-weight: 700; }
-[data-preview-font="ibmplexmono"] { --body-font: "Exo 2"; --title-font: "IBM Plex Mono"; --title-weight: 600; }
+[data-preview-font="montserratalternates"] { --body-font: "Exo 2"; --title-font: "Montserrat Alternates"; --title-weight: 600; }
 [data-preview-font="exo2"] { --body-font: "Exo 2"; --title-font: "Exo 2"; --title-weight: 720; }
+[data-preview-font="manrope"] { --body-font: "Exo 2"; --title-font: "Manrope"; --title-weight: 690; }
+[data-preview-font="comfortaa"] { --body-font: "Exo 2"; --title-font: "Comfortaa"; --title-weight: 700; }
+[data-preview-font="raleway"] { --body-font: "Exo 2"; --title-font: "Raleway"; --title-weight: 680; }
 
 html[data-preview-font] body { font-family: var(--body-font), sans-serif; }
 html[data-preview-font] body :where(*) { font-family: inherit !important; }
