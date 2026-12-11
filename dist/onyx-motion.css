@@ -50,9 +50,32 @@
 .focus-areas li{padding:clamp(16px,3vw,35px) 0;border-top:1px solid #afadaa5c;align-content:center}
 .approach{background:#e4dfcf}.approach figure{margin:0;height:clamp(245px,55vw,550px);overflow:hidden}
 .approach p+p{margin-top:12px}
-.booking-cta{color:#eceae7;background:#34322f}.booking-cta h2{max-width:15ch}
-.booking-actions{display:flex;align-items:center;gap:clamp(14px,3vw,40px);flex-wrap:wrap}
-.booking-actions .pill{background:#eac78c;color:#2d2b28}
+/* The final screen shares one background, gutter and pair of actions. */
+.visit-end {
+  display: grid;
+  gap: clamp(16px, 3vh, 32px);
+  background: #292724;
+  color: var(--paper);
+  padding-block: clamp(28px, 6vh, 72px);
+}
+.visit-end h2 { max-width: 15ch; margin: 0 0 clamp(16px, 3vh, 30px); }
+.visit-details address { font-style: normal; font-size: clamp(16px, 3.8vw, 21px); line-height: 1.45; }
+.visit-hours { color: #d3cfc6; font-size: 14px; line-height: 1.45; margin: 10px 0 0; }
+.visit-end .mapframe { margin: 0; width: 100%; height: 100%; min-height: 136px; }
+.booking-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.booking-actions .pill { background: var(--accent); color: var(--ink); }
+.booking-actions .visit-route { background: transparent; color: inherit; border: 1px solid #a29d92; gap: 7px; }
+@media (min-width: 760px) {
+  .visit-end {
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: clamp(40px,6vw,92px);
+    min-height: 60vh;
+  }
+  .visit-end .mapframe { grid-column: 2; grid-row: 1 / 3; min-height: 340px; }
+  .visit-end .booking-actions { align-self: end; }
+}
 @media(min-width:760px){
  .service-pairs{column-gap:clamp(35px,5vw,86px)}
  .service-pairs article{border-top:1px solid var(--line);padding-top:15px;display:grid;grid-template-columns:38% 1fr;grid-template-rows:1fr 1fr;column-gap:20px}
@@ -115,11 +138,13 @@
  .home .teamgrid>div:first-child{display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:16px;align-items:center}
  .home .teamgrid .portrait img{height:clamp(140px,23dvh,220px)}
  .home .teamgrid .people{margin-top:16px}
- .visit-end{background:#292724}
- .visit-end .booking-cta{padding-block:clamp(24px,4.5dvh,46px)}
- .visit-end .mapfoot{padding-block:20px var(--safe-bottom)}
- .visit-end .mapframe{height:clamp(145px,25dvh,260px);margin:0}
- .visit-end .contactgrid{gap:14px}
+ .visit-end {
+   grid-template-rows: auto minmax(136px,1fr) auto;
+   padding-block: max(24px, var(--safe-top)) max(22px, var(--safe-bottom));
+ }
+ .visit-end .booking-actions { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,1fr); }
+ .visit-end .pill { padding-inline: 8px; min-height: 48px; }
+
 }
 @media(max-width:759px) and (max-height:450px){
  .home .hero-copy h1{font-size:30px}.home .hero-summary{font-size:14px;margin-top:6px}
