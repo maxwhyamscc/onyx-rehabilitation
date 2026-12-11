@@ -25,11 +25,11 @@
     <label for="font">Шрифт</label>
     <button type="button" id="prev" aria-label="Попередній шрифт">←</button>
     <select id="font">
-      <option value="rubik">1 / 5 · Rubik</option>
-      <option value="robotocondensed">2 / 5 · Roboto Condensed</option>
-      <option value="nunito">3 / 5 · Nunito</option>
-      <option value="sourcesans3">4 / 5 · Source Sans 3</option>
-      <option value="spectral">5 / 5 · Spectral</option>
+      <option value="tektur">1 / 5 · Tektur</option>
+      <option value="unbounded">2 / 5 · Unbounded</option>
+      <option value="jura">3 / 5 · Jura</option>
+      <option value="ibmplexmono">4 / 5 · IBM Plex Mono</option>
+      <option value="exo2">5 / 5 · Exo 2</option>
     </select>
     <button type="button" id="next" aria-label="Наступний шрифт">→</button>
   </nav>
@@ -41,7 +41,7 @@
 
     function showFont() {
       const requested = location.hash.slice(1);
-      picker.value = [...picker.options].some(option => option.value === requested) ? requested : 'rubik';
+      picker.value = [...picker.options].some(option => option.value === requested) ? requested : picker.options[0].value;
       const doc = page.contentDocument;
       if (!doc || !doc.head) return;
       doc.documentElement.dataset.previewFont = picker.value;
