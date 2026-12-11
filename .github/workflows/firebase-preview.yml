@@ -44,21 +44,18 @@ jobs:
 
       - if: steps.window.outputs.open == 'true'
         name: Sign in to the temporary preview project
-        id: auth
         uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3
         with:
           credentials_json: ${{ secrets.ONYX_PREVIEW_PUBLISHER }}
-          token_format: access_token
           project_id: onyx-rehab-preview-mx
 
       - if: steps.window.outputs.open == 'true'
         name: Publish changes to the review link
-        env:
-          ACCESS_TOKEN: ${{ steps.auth.outputs.access_token }}
         run: |
           minutes=$(( ($(date -d "$EXPIRES" +%s) - $(date +%s)) / 60 ))
           if (( minutes < 1 )); then exit 0; fi
           firebase hosting:channel:deploy review --project "$PROJECT" --expires "${minutes}m" --no-authorized-domains --non-interactive
+          ACCESS_TOKEN=$(gcloud auth print-access-token)
           curl --fail-with-body --silent --show-error --output /dev/null \
             --request PATCH --header "Authorization: Bearer $ACCESS_TOKEN" \
             --header "Content-Type: application/json" --data "{\"expireTime\":\"$EXPIRES\"}" \
